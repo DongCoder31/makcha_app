@@ -1,16 +1,10 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:makcha/base/di/locator.dart';
 import 'package:makcha/gen/assets.gen.dart';
-import 'package:makcha/page/login/login_page.dart';
 import 'package:makcha/page/main/main_page.dart';
 import 'package:makcha/page/web_view/web_view_screen.dart';
-import 'package:makcha/remote/local/shared_prefs.dart';
 import 'package:makcha/remote/service/firebase_service.dart';
-import 'package:makcha/resources/app_color.dart';
-import 'package:makcha/utils/styles.dart';
 import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
@@ -26,6 +20,7 @@ class IntroPage extends StatefulWidget {
 class _IntroPageState extends State<IntroPage> {
   String nameApp = "WELCOME TO";
   String imageAds = "";
+  final logger = Logger();
 
   @override
   void initState() {
@@ -76,43 +71,74 @@ class _IntroPageState extends State<IntroPage> {
 
   Future<void> _initConfigApp() async {
     try {
-      final connectivityResult = await Connectivity().checkConnectivity();
       final firebaseService = FirebaseService();
 
-      final dataLink = await firebaseService.getFirstDocument(firebaseService.collectionLink);
-      final dataAppMode = await firebaseService.getFirstDocument(firebaseService.collectionAppMode);
+      final results = await Future.wait([
+        Connectivity().checkConnectivity(),
+        firebaseService.getFirstDocument(firebaseService.collectionLink),
+        firebaseService.getFirstDocument(firebaseService.collectionAppMode),
+        getPublicIP(),
+      ]);
 
-      if (dataLink != null &&
-          dataAppMode != null &&
-          dataAppMode['enabledAds'] == true &&
-          !connectivityResult.contains(ConnectivityResult.none) &&
-          isLanguageVNOrKH(context, dataAppMode['isHandleLanguage'])) {
-        final ipAddress = await getPublicIP();
-        if (await isIPInVNOrKH(ipAddress ?? "")) {
-          await Future.delayed(Duration.zero);
-          _navigateToPage(WebViewScreen(
-            initialUrl: 'https://sites.google.com/view/makcha-app/trang-ch%E1%BB%A7',
-            titlePage: dataLink['brand'],
-            linkHome: dataLink['urlHome'],
-            linkLogin: dataLink['urlLogin'],
-            isShowPopup: true,
-          ));
-          return;
-        }
+      final connectivityResult = results[0] as List<ConnectivityResult>;
+      final dataLink = results[1] as Map<String, dynamic>?;
+      final dataAppMode = results[2] as Map<String, dynamic>?;
+      final ip = results[3] as String?;
+
+      if (connectivityResult.contains(ConnectivityResult.none)) {
+        Logger().w("❌ Không có kết nối mạng");
+        await _goToMainPage();
+        return;
       }
 
-      Timer(const Duration(seconds: 0), () {
-        locator<SharedPrefs>().accessToken?.isEmpty ?? true
-            ? Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const LoginPage()), (Route<dynamic> route) => false)
-            : Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const MainPage()), (Route<dynamic> route) => false);
-      });
-    } catch (e) {
-      print('Error config app $e');
+      if (dataLink == null || dataAppMode == null) {
+        Logger().w("⚠️ Không lấy được config từ Firebase");
+        await _goToMainPage();
+        return;
+      }
+
+      final isAdsEnabled = dataAppMode['enabledAds'] == true;
+      final isLangAllowed = isLanguageVNOrKH(context, dataAppMode['isHandleLanguage']);
+
+      if (!isAdsEnabled || !isLangAllowed) {
+        Logger().i("📴 Tắt quảng cáo hoặc không phải ngôn ngữ VN/KH");
+        _goToMainPage();
+        return;
+      }
+
+      final isInRegion = await isIPInVNOrKH(ip ?? "");
+      if (!isInRegion) {
+        Logger().i("🌍 IP không thuộc VN hoặc KH: $ip");
+        _goToMainPage();
+        return;
+      }
+
+      Logger().i("🚀 Chuyển tới WebViewScreen");
+      _navigateToPage(WebViewScreen(
+        initialUrl: dataLink['url'],
+        titlePage: dataLink['brand'],
+        linkHome: dataLink['urlHome'],
+        linkLogin: dataLink['urlLogin'],
+        isShowPopup: true,
+        urlRegister: dataLink['urlRegister'],
+        urlProfile: dataLink['urlProfile'],
+      ));
+    } catch (e, stack) {
+      Logger().e("❌ Lỗi cấu hình app: $e", error: e, stackTrace: stack);
+      _goToMainPage();
     }
   }
 
-  void _navigateToPage(Widget page) {
-    Navigator.pushAndRemoveUntil(
+  Future<void> _goToMainPage() async {
+    await Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const MainPage()),
+      (Route<dynamic> route) => false,
+    );
+  }
+
+  Future<void> _navigateToPage(Widget page) async {
+    await Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (_) => page),
       (Route<dynamic> route) => false,
@@ -122,11 +148,15 @@ class _IntroPageState extends State<IntroPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.hFFFFFF,
       body: Center(
-        child: Assets.images.imgSplash.image(
-          width: 100,
-          height: 100
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Assets.images.imgSplash.image(
+              width: 100,
+            )
+          ],
         ),
       ),
     );

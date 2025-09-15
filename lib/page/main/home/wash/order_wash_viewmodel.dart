@@ -9,11 +9,13 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../models/car_model.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../../../../resources/app_color.dart';
 import 'order_wash_page.dart';
 
 class OrderWashVM extends BaseViewModel {
+  stt.SpeechToText speech = stt.SpeechToText();
   Map<MarkerId, Marker> markers = <MarkerId, Marker>{};
   final controllerPickDate = TextEditingController();
   final controllerAddress = TextEditingController();
@@ -370,7 +372,10 @@ class OrderWashVM extends BaseViewModel {
   }
 
   Future<bool> getMicrophonePermission() async {
-    return false;
+    bool hasPermission = await speech.initialize(
+      onError: (error) => print('Error initializing speech recognition: $error'),
+    );
+    return true;
   }
 
   void checkValidator() {

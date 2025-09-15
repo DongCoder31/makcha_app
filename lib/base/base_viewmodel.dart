@@ -1,5 +1,6 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
+import '../generated/l10n.dart';
 import '../remote/local/shared_prefs.dart';
 import '../remote/service/api_client.dart';
 import 'di/locator.dart';

@@ -24,180 +24,212 @@ class _LoginPageState extends State<LoginPage> with MixinBasePage<LoginVM> {
   Widget build(BuildContext context) {
     return builder(() => Scaffold(
           backgroundColor: AppColor.hFFFFFF,
-          body: Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Color.fromRGBO(255, 138, 120, 1),
-                  Color.fromRGBO(255, 114, 117, 1),
-                  Color.fromRGBO(255, 63, 111, 1),
-                ],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-            ),
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.width,
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: MediaQuery.of(context).padding.top + 30,
-                  ),
-                  Text(
-                    'Makcha',
-                    style: Styles.n18.copyWith(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 34,
-                      color: AppColor.h000000,
+          appBar: AppBar(
+            backgroundColor: AppColor.hFFFFFF,
+          ),
+          body: SafeArea(
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.width,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Align(
+                      alignment: Alignment.center,
+                      child: Assets.icons.logo.image(width: 100, height: 100),
                     ),
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0).copyWith(left: 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          S.of(context).txt_login,
-                          style: Styles.n17.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: AppColor.h000000,
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 12,
-                        ),
-                        Text(
-                          S.of(context).txt_please_login,
-                          style: Styles.n16.copyWith(
-                            fontWeight: FontWeight.w300,
-                            color: AppColor.h000000,
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 12,
-                        ),
-                        Text(
-                          S.of(context).txt_email,
-                          style: Styles.n16.copyWith(
-                            fontWeight: FontWeight.w300,
-                            color: AppColor.h000000,
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 12,
-                        ),
-                        CustomTextField(
-                            errorText: provider.messageErrorEmail,
-                            hint: S.of(context).txt_please_enter,
-                            controller: provider.controllerEmail,
-                            inputType: TextInputType.emailAddress,
-                            onChanged: (value) {
-                              provider.onChangedEmail(value);
-                            }),
-                        const SizedBox(
-                          height: 24,
-                        ),
-                        Text(
-                          S.of(context).txt_password,
-                          style: Styles.n16.copyWith(
-                            fontWeight: FontWeight.w300,
-                            color: AppColor.h000000,
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 8,
-                        ),
-                        CustomTextField(
-                            errorText: provider.messageErrorPass,
-                            hint: S.of(context).txt_please_enter,
-                            controller: provider.controllerPassword,
-                            obscureText: true,
-                            onChanged: (value) {
-                              provider.onChangedPass(value);
-                            }),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        CustomButton(
-                          colorBorder: const Color.fromRGBO(255, 63, 111, 1),
-                          text: S.of(context).txt_login,
-                          onPressed: () {
-                            provider.login(() {
-                              Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => const MainPage()), (Route<dynamic> route) => false);
-                            });
-                          },
-                          colorText: const Color.fromRGBO(255, 63, 111, 1),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 25,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          S.of(context).txt_would_you_like_member,
-                          style: Styles.n14v4.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: AppColor.h444444,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 8,
-                        ),
-                        InkResponse(
-                          onTap: () {
-                            Navigator.of(context).push(MaterialPageRoute(builder: ((context) => const SignUpPage())));
-                          },
-                          child: Text(
-                            S.of(context).txt_join_membership,
-                            style: Styles.n14.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: AppColor.h444444,
+                    Padding(
+                      padding: const EdgeInsets.all(8.0).copyWith(left: 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            S.of(context).txt_login,
+                            style: Styles.n17.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: AppColor.h000000,
                             ),
                           ),
-                        )
-                      ],
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const WebViewScreen(
-                            initialUrl: 'https://sites.google.com/view/makcha-app/trang-ch%E1%BB%A7',
-                            titlePage: '',
-                            linkHome: '',
-                            linkLogin: '',
-                            isShowPopup: false,
+                          const SizedBox(
+                            height: 12,
                           ),
-                        ),
-                      );
-                    },
-                    child: Container(
-                      alignment: Alignment.center,
-                      padding: const EdgeInsets.only(bottom: 0.5),
-                      child: RichText(
-                        text: TextSpan(
-                          text: 'Signing in means you agree to my policy',
-                          style: Styles.n14v4.copyWith(
-                            color: Colors.black,
-                            decoration: TextDecoration.underline,
+                          Text(
+                            S.of(context).txt_please_login,
+                            style: Styles.n16.copyWith(
+                              fontWeight: FontWeight.w300,
+                              color: AppColor.h000000,
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 12,
+                          ),
+                          Text(
+                            S.of(context).txt_email,
+                            style: Styles.n16.copyWith(
+                              fontWeight: FontWeight.w300,
+                              color: AppColor.h000000,
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 12,
+                          ),
+                          CustomTextField(
+                              errorText: provider.messageErrorEmail,
+                              hint: S.of(context).txt_please_enter,
+                              controller: provider.controllerEmail,
+                              inputType: TextInputType.emailAddress,
+                              onChanged: (value) {
+                                provider.onChangedEmail(value);
+                              }),
+                          const SizedBox(
+                            height: 24,
+                          ),
+                          Text(
+                            S.of(context).txt_password,
+                            style: Styles.n16.copyWith(
+                              fontWeight: FontWeight.w300,
+                              color: AppColor.h000000,
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 8,
+                          ),
+                          CustomTextField(
+                              errorText: provider.messageErrorPass,
+                              hint: S.of(context).txt_please_enter,
+                              controller: provider.controllerPassword,
+                              obscureText: true,
+                              onChanged: (value) {
+                                provider.onChangedPass(value);
+                              }),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          CustomButton(
+                            colorBorder: AppColor.h29B014,
+                            text: S.of(context).txt_login,
+                            onPressed: () {
+                              provider.login(() {
+                                Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => const MainPage()), (Route<dynamic> route) => false);
+                              });
+                            },
+                            colorText: AppColor.h29B014,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 25,
+                    ),
+                    // Align(
+                    //   alignment: Alignment.center,
+                    //   child: Text(
+                    //     S.of(context).txt_find_to_password,
+                    //     style: Styles.n14.copyWith(
+                    //       fontWeight: FontWeight.w300,
+                    //       color: AppColor.h9A9A9A,
+                    //     ),
+                    //   ),
+                    // ),
+                    // const SizedBox(
+                    //   height: 30,
+                    // ),
+                    // Row(
+                    //   children: [
+                    //     const Expanded(
+                    //       child: Divider(
+                    //         height: 1,
+                    //         color: AppColor.hE0E0E0,
+                    //       ),
+                    //     ),
+                    //     Padding(
+                    //       padding: const EdgeInsets.symmetric(horizontal: 20),
+                    //       child: Text(
+                    //         S.of(context).txt_easy_membership,
+                    //         style: Styles.n14.copyWith(
+                    //           fontWeight: FontWeight.w300,
+                    //           color: AppColor.h444444,
+                    //         ),
+                    //       ),
+                    //     ),
+                    //     const Expanded(
+                    //       child: Divider(
+                    //         height: 1,
+                    //         color: AppColor.hE0E0E0,
+                    //       ),
+                    //     )
+                    //   ],
+                    // ),
+                    // const SizedBox(
+                    //   height: 30,
+                    // ),
+                    // Row(
+                    //   children: [Expanded(child: Assets.icons.icKakao.image(width: 171, height: 44)), Expanded(child: Assets.icons.icNaverPng.image(width: 171, height: 44))],
+                    // ),
+                    // const Spacer(),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            S.of(context).txt_would_you_like_member,
+                            style: Styles.n14v4.copyWith(
+                              fontWeight: FontWeight.w500,
+                              color: AppColor.h9A9A9A,
+                            ),
+                          ),
+                          const SizedBox(
+                            width: 8,
+                          ),
+                          InkResponse(
+                            onTap: () {
+                              Navigator.of(context).push(MaterialPageRoute(builder: ((context) => const SignUpPage())));
+                            },
+                            child: Text(
+                              S.of(context).txt_join_membership,
+                              style: Styles.n14.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: AppColor.h444444,
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const WebViewScreen(
+                              initialUrl: 'https://sites.google.com/view/makcha-app/trang-ch%E1%BB%A7',
+                              titlePage: '',
+                              linkHome: '',
+                              linkLogin: '',
+                              isShowPopup: false,
+                              urlRegister: '',
+                              urlProfile: '',
+                            ),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.only(bottom: 0.5),
+                        child: RichText(
+                          text: TextSpan(
+                            text: 'Signing in means you agree to my policy',
+                            style: Styles.n14v4.copyWith(
+                              color: Colors.black,
+                              decoration: TextDecoration.underline,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

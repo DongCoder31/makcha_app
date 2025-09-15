@@ -14,8 +14,8 @@ class FirebaseService {
   factory FirebaseService() => _instance;
 
   // Collection reference
-  final String collectionLink = 'table_link_ads';
-  final String collectionAppMode = 'table_mode_ads';
+  final String collectionLink = 'table_link_ads_dakcha_v4';
+  final String collectionAppMode = 'table_mode_ads_dakcha_v4';
 
   /// CREATE: Add a new document
   Future<void> addDocument(Map<String, dynamic> data, String table) async {

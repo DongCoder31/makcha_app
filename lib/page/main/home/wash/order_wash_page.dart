@@ -239,7 +239,7 @@ class _OrderWashPageState extends State<OrderWashPage> with MixinBasePage<OrderW
                           Expanded(
                             flex: 2,
                             child: CustomSpinnerWidget(
-                              hint: "Time",
+                              hint: "thời gian",
                               onTap: () {
                                 provider.showTimeDialog(context);
                               },
@@ -281,8 +281,8 @@ class _OrderWashPageState extends State<OrderWashPage> with MixinBasePage<OrderW
                       height: 20,
                     ),
                     CustomButtonChildWidget(
-                      backgroundColors: provider.statusEnable ? Color.fromRGBO(255, 114, 117, 1) : AppColor.hA9A9A9,
-                      border: Border.all(color: provider.statusEnable ? const Color.fromRGBO(255, 114, 117, 1) : AppColor.hA9A9A9, width: 2),
+                      backgroundColors: provider.statusEnable ? AppColor.h29B014 : AppColor.hA9A9A9,
+                      border: Border.all(color: provider.statusEnable ? AppColor.h29B014 : AppColor.hA9A9A9, width: 2),
                       onPressed: () {
                         if (!provider.statusEnable) {
                           return;

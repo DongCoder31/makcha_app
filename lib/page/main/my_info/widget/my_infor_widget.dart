@@ -94,11 +94,11 @@ class _MyInfoWidgetState extends State<MyInfoWidget> {
                               errorWidget: (context, url, error) => Container(
                                   width: 80.0,
                                   height: 80.0,
-                                  decoration: const BoxDecoration(shape: BoxShape.circle, color: Color.fromRGBO(255, 114, 117, 1)),
+                                  decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColor.h005FC7),
                                   child: Center(
                                       child: Text(
                                     (widget.userModel?.name ?? 'O').substring(0, 1),
-                                    style: Styles.n42.copyWith(fontWeight: FontWeight.w700, color: AppColor.hFCFCFF, overflow: TextOverflow.ellipsis),
+                                    style: Styles.n42.copyWith(fontWeight: FontWeight.w300, color: AppColor.hFCFCFF, overflow: TextOverflow.ellipsis),
                                   ))),
                             ),
                             Positioned(
@@ -217,36 +217,36 @@ class _MyInfoWidgetState extends State<MyInfoWidget> {
                     ],
                   ),
                 ),
-                // const Padding(
-                //   padding: EdgeInsets.all(12.0),
-                //   child: Divider(
-                //     height: 1,
-                //     color: AppColor.hE0E0E0,
-                //   ),
-                // ),
-                // Padding(
-                //   padding: const EdgeInsets.all(12.0),
-                //   child: Row(
-                //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                //     children: [
-                //       Text(
-                //         "Receive notifications",
-                //         style: Styles.n14.copyWith(
-                //           fontWeight: FontWeight.w500,
-                //           color: AppColor.h444444,
-                //         ),
-                //       ),
-                //       CupertinoSwitch(
-                //         activeColor: AppColor.h005FC7,
-                //         value: widget.provider.switchBother,
-                //         onChanged: (bool value) {
-                //           ErrorPopup.show(context, " This feature is not available yet.");
-                //           widget.provider.onChanged(value);
-                //         },
-                //       ),
-                //     ],
-                //   ),
-                // ),
+                const Padding(
+                  padding: EdgeInsets.all(12.0),
+                  child: Divider(
+                    height: 1,
+                    color: AppColor.hE0E0E0,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(12.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Receive notifications",
+                        style: Styles.n14.copyWith(
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.h444444,
+                        ),
+                      ),
+                      CupertinoSwitch(
+                        activeColor: AppColor.h005FC7,
+                        value: widget.provider.switchBother,
+                        onChanged: (bool value) {
+                          // ErrorPopup.show(context, " This feature is not available yet.");
+                          widget.provider.onChanged(value);
+                        },
+                      ),
+                    ],
+                  ),
+                ),
                 const Padding(
                   padding: EdgeInsets.all(12.0),
                   child: Divider(
@@ -294,9 +294,9 @@ class _MyInfoWidgetState extends State<MyInfoWidget> {
                 });
               },
               text: "Log out",
-              colorText: const Color.fromRGBO(255, 114, 117, 1),
-              backgroundColors: AppColor.hFFFFFF,
-              colorBorder: const Color.fromRGBO(255, 114, 117, 1),
+              colorText: AppColor.hFFFFFF,
+              backgroundColors: Colors.green,
+              colorBorder: Colors.green,
             ),
           )
         ],

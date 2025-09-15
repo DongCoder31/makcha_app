@@ -28,13 +28,8 @@ class _AddCarInfPageState extends State<AddCarInfPage> with MixinBasePage<AddCar
   Widget build(BuildContext context) {
     return builder(() => Scaffold(
           appBar: AppBar(
-            title: widget.typePage == TYPECARPAGE.Instant
-                ? const Text(
-                    "Add car",
-                    style: TextStyle(fontWeight: FontWeight.w700),
-                  )
-                : const Text("Edit car number", style: TextStyle(fontWeight: FontWeight.w700)),
-            backgroundColor: const Color.fromRGBO(255, 114, 117, 1),
+            title: widget.typePage == TYPECARPAGE.Instant ? const Text("Add car") : const Text("Edit car number"),
+            backgroundColor: AppColor.hF3F8FF,
           ),
           body: SafeArea(
             child: Container(
@@ -120,13 +115,13 @@ class _AddCarInfPageState extends State<AddCarInfPage> with MixinBasePage<AddCar
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Assets.icons.icPlus.svg(color: const Color.fromRGBO(255, 114, 117, 1)),
+                                Assets.icons.icPlus.svg(),
                                 const SizedBox(
                                   width: 10,
                                 ),
                                 const Text(
                                   "Register",
-                                  style: TextStyle(color: Color.fromRGBO(255, 114, 117, 1), fontSize: 16, fontWeight: FontWeight.w700),
+                                  style: TextStyle(color: AppColor.h005FC7, fontSize: 16, fontWeight: FontWeight.w700),
                                 )
                               ],
                             ),
@@ -142,13 +137,13 @@ class _AddCarInfPageState extends State<AddCarInfPage> with MixinBasePage<AddCar
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Assets.icons.icUpdateCar.svg(color: const Color.fromRGBO(255, 114, 117, 1)),
+                                Assets.icons.icUpdateCar.svg(),
                                 const SizedBox(
                                   width: 10,
                                 ),
                                 const Text(
                                   "Save",
-                                  style: TextStyle(color: Color.fromRGBO(255, 114, 117, 1), fontSize: 16, fontWeight: FontWeight.w700),
+                                  style: TextStyle(color: AppColor.h005FC7, fontSize: 16, fontWeight: FontWeight.w700),
                                 )
                               ],
                             ),

@@ -1,4 +1,3 @@
-import 'package:makcha/resources/app_color.dart';
 import 'package:makcha/utils/styles.dart';
 import 'package:flutter/material.dart';
 
@@ -39,16 +38,6 @@ class _AlertPageState extends State<AlertPage> {
       time: "14:20",
       date: "17.04.2025",
     ),
-    ItemCardData(
-      message: "(Ad) 🧽 Free Car Wash: Book any repair service and get a free car wash voucher.\nOffer valid this week only.",
-      time: "15:30",
-      date: "16.04.2025",
-    ),
-    ItemCardData(
-      message: "(Ad) 💡 Electrical System Diagnostics for only 99,000đ!\nEnsure your vehicle’s lights and wiring are safe.",
-      time: "16:45",
-      date: "15.04.2025",
-    ),
   ];
 
   @override
@@ -66,19 +55,16 @@ class _AlertPageState extends State<AlertPage> {
           height: 16,
         ),
         Expanded(
-          child: Container(
-            color: AppColor.hFFFFFF,
-            child: ListView.builder(
-              padding: EdgeInsets.zero,
-              itemCount: 7,
-              shrinkWrap: true,
-              physics: const AlwaysScrollableScrollPhysics(),
-              itemBuilder: (BuildContext context, int index) {
-                return ItemCardWidget(
-                  data: itemCardDataList[index],
-                );
-              },
-            ),
+          child: ListView.builder(
+            padding: EdgeInsets.zero,
+            itemCount: 5,
+            shrinkWrap: true,
+            physics: const AlwaysScrollableScrollPhysics(),
+            itemBuilder: (BuildContext context, int index) {
+              return ItemCardWidget(
+                data: itemCardDataList[index],
+              );
+            },
           ),
         ),
       ],

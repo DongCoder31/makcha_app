@@ -45,8 +45,7 @@ class _SuccessSignupPageState extends State<SuccessWashPage> {
                 },
                 text: "Home",
                 colorText: AppColor.hFFFFFF,
-                backgroundColors: Color.fromRGBO(255, 114, 117, 1),
-                colorBorder: Color.fromRGBO(255, 114, 117, 1),
+                backgroundColors: AppColor.h005FC7,
               ),
             )
           ],

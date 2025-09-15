@@ -1,12 +1,14 @@
 import 'dart:ui';
 
+import 'package:makcha/firebase_options.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:makcha/firebase_options.dart';
 import 'package:provider/provider.dart';
 import 'base/di/locator.dart';
 import 'generated/l10n.dart';
@@ -26,6 +28,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
+
   } catch (e) {
     print('Firebase initialization error: $e');
   }
@@ -49,6 +53,8 @@ Future<void> main() async {
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   await locator<SharedPrefs>().initialise();
+  await dotenv.load(fileName: ".env");
+
   configLoading();
   runApp(const MyApp());
 }
@@ -87,7 +93,7 @@ class MyApp extends StatelessWidget {
           String languageCode = systemLocale.languageCode;
 
           return MaterialApp(
-            title: 'Makcha',
+            title: 'Fun8sellin',
             debugShowCheckedModeBanner: false,
             navigatorKey: MyApp.navigatorKey,
             theme: ThemeData(

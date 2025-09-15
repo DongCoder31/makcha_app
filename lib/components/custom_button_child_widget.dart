@@ -26,7 +26,7 @@ class CustomButtonChildWidget extends StatelessWidget {
         decoration: BoxDecoration(
             color: backgroundColors ?? AppColor.hFFFFFF,
             borderRadius: BorderRadius.circular(borderRadius ?? 30.0),
-            border: border ?? Border.all(color: const Color.fromRGBO(255, 114, 117, 1), width: 2)),
+            border: border ?? Border.all(color: AppColor.h005FC7, width: 2)),
         child: Center(child: child),
       ),
     );

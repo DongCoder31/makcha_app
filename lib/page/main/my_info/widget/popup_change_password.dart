@@ -183,7 +183,7 @@ class _PopupChangePasswordState extends State<PopupChangePassword> {
                               height: 44,
                               alignment: Alignment.center,
                               decoration: const BoxDecoration(
-                                color: Color.fromRGBO(255, 114, 117, 1),
+                                color: AppColor.h005FC7,
                                 borderRadius: BorderRadius.only(
                                   bottomRight: Radius.circular(5),
                                 ),

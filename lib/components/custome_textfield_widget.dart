@@ -70,8 +70,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
       controller: widget.controller,
       readOnly: widget.readOnly ?? false,
       decoration: InputDecoration(
-        filled: true,
-        fillColor: AppColor.hFFFFFF,
         contentPadding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(5.0),

@@ -23,11 +23,8 @@ class _HistoryPageState extends State<HistoryPage> with MixinBasePage<HistoryVM>
   Widget build(BuildContext context) {
     return builder(() => Scaffold(
           appBar: AppBar(
-            title: const Text(
-              "Car wash history",
-              style: TextStyle(color: AppColor.hFFFFFF, fontWeight: FontWeight.w700),
-            ),
-            backgroundColor: const Color.fromRGBO(255, 114, 117, 1),
+            title: const Text("Car wash history"),
+            backgroundColor: AppColor.hF3F8FF,
           ),
           body: SafeArea(
             child: RefreshIndicator(

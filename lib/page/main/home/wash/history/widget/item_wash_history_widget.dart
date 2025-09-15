@@ -47,9 +47,9 @@ class ItemHistoryWidget extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.only(top: 4, bottom: 4, left: 8, right: 8),
                           decoration: BoxDecoration(
-                            border: Border.all(color: model.type == "instant" ? const Color.fromRGBO(255, 114, 117, 1) :const Color.fromRGBO(255, 114, 117, 1), width: 1.0, style: BorderStyle.solid),
+                            border: Border.all(color: model.type == "instant" ? AppColor.h005FC7 : AppColor.h29B014, width: 1.0, style: BorderStyle.solid),
                             borderRadius: BorderRadius.circular(5),
-                            color: model.type == "instant" ? const Color.fromRGBO(255, 114, 117, 1) : AppColor.h29B014,
+                            color: model.type == "instant" ? AppColor.h005FC7 : AppColor.h29B014,
                           ),
                           child: Text(
                             model.type == "instant" ? "Instant" : "Scheduled",

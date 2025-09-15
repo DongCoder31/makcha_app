@@ -234,8 +234,7 @@ class _CheckoutPageState extends State<CheckoutPage> with MixinBasePage<CheckOut
                         }, loading: true);
                       });
                     },
-                    colorBorder: Color.fromRGBO(255, 114, 117, 1),
-                    backgroundColors: Color.fromRGBO(255, 114, 117, 1),
+                    backgroundColors: AppColor.h005FC7,
                     colorText: AppColor.hFFFFFF,
                   ),
                 ],

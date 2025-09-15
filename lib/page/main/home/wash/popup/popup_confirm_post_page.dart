@@ -101,7 +101,7 @@ class _PopupModelPageState extends State<PopupPostDataPage> {
                                 height: 44,
                                 width: double.infinity,
                                 decoration: const BoxDecoration(
-                                  color: Color.fromRGBO(255, 114, 117, 1),
+                                  color: AppColor.h005FC7,
                                   borderRadius: BorderRadius.only(
                                     bottomRight: Radius.circular(5),
                                   ),
