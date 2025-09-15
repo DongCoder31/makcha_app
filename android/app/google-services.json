@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "695765859142",
+    "project_id": "makcha-d9314",
+    "storage_bucket": "makcha-d9314.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:695765859142:android:bca03a3fdadd1783630347",
+        "android_client_info": {
+          "package_name": "com.app.makcha"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAjGAo40oxSE1jUnNfydlG6HZhWG39uYg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
